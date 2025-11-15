@@ -1,0 +1,47 @@
+services:
+  # ---------------------------
+  # Dev 
+  # --------------------------
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: konsin1988/go-server-dev:1.0.0
+    container_name: api_dev 
+      #    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./app:/app
+      - /app/tmp
+    environment:
+      - GO_ENABLED=0
+      - GO111MODULE=on
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_NAME=${DB_NAME}
+    restart: unless-stopped
+    command: air /app
+    networks:
+      - estimate-network
+
+  # -------------------------
+  # Prod
+  # --------------------------
+  prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: konsin1988/go-server-prod:1.0.0
+    container_name: api_prod 
+    env_file: .env
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+networks:
+  estimate-network:
+    name: estimate-network
+    external: True

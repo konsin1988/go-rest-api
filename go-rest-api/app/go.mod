@@ -1,0 +1,7 @@
+module konsin1988/go-rest-api
+
+go 1.25.3
+
+require github.com/lib/pq v1.10.9
+
+require github.com/guregu/null/v5 v5.0.0 // indirect
